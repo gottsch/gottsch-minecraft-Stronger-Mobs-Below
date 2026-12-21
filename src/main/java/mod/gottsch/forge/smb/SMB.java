@@ -197,6 +197,13 @@ public class SMB {
 	}
 
 	private void loadAdditionalConfigs(final ModConfigEvent event) {
+		// when a client joins a dedicated server the config is synced from the server.
+		// it only exists in memory, so it doesn't have a path (getFullPath() would throw)
+		// and there isn't a folder of additional configs to load.
+		if (!(event.getConfig().getConfigData() instanceof CommentedFileConfig)) {
+			return;
+		}
+
 		Path folder = event.getConfig().getFullPath().getParent();
 
 		// Get all files recursively
